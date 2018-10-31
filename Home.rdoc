@@ -1,0 +1,196 @@
+
+DAM CFGS Desenvolupament d'Aplicacions Multiplataforma
+DAW CFGS Desenvolupament d'Aplicacions Web
+Mòdul 3B – Programació Orientada a Objectes
+UF5 – POO. Llibreries de classes fonamentals
+Unitat 3 – Classes fonamentals
+EAC9
+(Curs 2018–19 / 1r semestre)
+
+
+Presentació i resultats d'aprenentatge
+
+Aquest exercici d’avaluació continuada (EAC) es correspon amb els continguts treballats a la unitat 3 “Classes fonamentals”
+
+Els resultats d'aprenentatge que es plantegen són:
+Gestiona els errors que poden aparèixer en els programes, utilitzant el control d’excepcions facilitat pel llenguatge. 
+Escriu programes que manipulin informació seleccionant i utilitzant els tipus avançats de dades facilitats pel llenguatge.
+
+Criteris d’avaluació
+
+La puntuació màxima assignada a cada activitat s’indica a l’enunciat.
+
+Els criteris que es tindran en compte per avaluar el treball de l’alumnat són els següents:
+Reconeix els mecanismes de control d’excepcions facilitats pel llenguatge. 
+Implementa la gestió d’excepcions en la utilització de classes facilitades pel llenguatge. 
+Implementa el llançament d’excepcions en les classes que desenvolupa. 
+Reconeix la incidència de l’herència en la gestió d’excepcions.
+Escriu programes que utilitzin taules (arrays)
+Reconeix les llibreries de classes relacionades amb la representació i manipulació de col·leccions 
+Utilitza les classes bàsiques (vectors, llistes, piles, cues, taules de Hash) per emmagatzemar i processar informació. 
+Utilitza iteradors o for per recórrer els elements de les col·leccions. 
+Reconeix les característiques i avantatges de cada una de les col·leccions de dades disponibles. 
+Crea classes i mètodes genèrics. 
+Utilitza expressions regulars en la recerca de patrons en cadenes de text. 
+Identifica les classes relacionades amb el tractament de documents XML. 
+Dissenya programes que realitzen manipulacions sobre documents XML.
+Forma i data de lliurament
+Un cop finalitzat l’exercici d’avaluació continuada heu d’enviar la solució des de l'apartat Lliurament EAC9 de l'aula, dins del termini establert. Tingueu en compte que el sistema no permetrà fer lliuraments després de la data i hora indicades.
+
+
+Important
+
+Heu d'entregar la carpeta completa del projecte de Netbeans, i comprimir-ho tot amb un compressor lliure (zip, 7z o tar.gz). RAR no és un compressor lliure i no es pot fer servir per lliurar fitxers.
+
+
+El nom del fitxer serà el següent: DA2M03B_EAC9_Cognom1_Inicial del cognom2.zip. Els cognoms s’escriuran sense accents. Per exemple, l’estudiant Joan García Santos posaria el següent nom al seu fitxer de l’EAC9: DA2M03B _EAC9_Garcia_S.zip.
+
+Substituïu Nom i cognoms de la capçalera per les vostres dades personals.
+
+El termini de lliurament finalitza a les 23:55 h del dia 06/11/2018.  La proposta de solució de l’EAC i les qualificacions es publicaran el dia 19/11/2018.
+
+Enunciat
+
+Enunciat general.
+
+En aquesta EAC continuem el desenvolupament de l’aplicació de la gestió de excursions.
+
+Pels que inicieu el mòdul en aquesta unitat formativa, us recomano llegir els enunciats de les EACs anteriors per comprendre l'objectiu de la nostra aplicació de gestió d’operadors.
+
+En aquesta EAC9, a partir del projecte NetBeans publicat com a base per aquest exercici, heu de desenvolupar i/o completar les classes per aconseguir implementar els requeriments que s'expliquen a continuació.
+
+Continueu amb el programa de gestió de excursions de les EAC anteriors al que haureu d'afegir funcionalitats. Per aquesta EAC, s'us requereix tres grans grups de requeriments:
+Pel que fa a excepcions
+es controlarà que l'usuari doni opcions numèriques als menús
+es controlarà no sobrepassar el màxim d'elements dels arrays.
+s'afegirà el llançament d'excepcions pròpies per controlar errors o validacions
+Pel que fa a llistes
+conservareu l’array d’Application.
+canviareu l’array d’Excursio per Map.
+canviareu l’array de Desti per List.
+Pel que fa a XML
+fareu persistent el destí actual, és a dir, podreu desar a un fitxer totes les dades del destí actual, amb els seus components, i després es podrà recuperar des de el disc creant els objectes adients i els seus atributs.
+Abans de descriure els requeriments detallats de cada pregunta, heu de tenir en compte les següents consideracions:
+S'ha afegit el paquet «persistencia» amb les classes / interfícies GestorPersistencia i ProveedorPersistencia que no s'han de modificar. En aquest mateix paquet també teniu la classe GestorXML que és la que haureu de modificar / desenvolupar.
+Aquest esquema de classes al paquet «persistencia» s'ha fet així, perquè al llarg del curs, en EACs posteriors, haureu d'afegir altres classes de persistència (sobre bases de dades relacionals i sobre bases de dades orientades a objectes)
+És molt important desenvolupar en l'ordre que s'us mostra a la graella següent, la de requeriments detallats.
+
+Els requeriments detallats que heu de desenvolupar són els de les graelles que s’inclouen a cada pregunta.
+
+1. Excepcions. (2 punts)
+
+Classe
+Mètode
+Requeriments detallats a desenvolupar
+GestioExcursionsExcepcio
+getMessage()
+És un mètode heretat que heu de reescriure.
+Heu de mostrar el codi de causa del missatge i el text del missatge.
+Desti
+addVisitaLliure, addVisitaPagament, addGuia i addExcursio
+Els mètodes addXXX són els que serveixen per inserir els diferents components a l'array d’elements del Desti. S'han de modificar perquè quan no inserim un component perquè ja existeix,  en lloc de mostrar-li a l’usuari el missatge, es llenci una excepció de tipus GestioExcursionsExcepcio amb codi ''3''. 
+El mètode addComponentExcursio, s’ha de modificar perquè quan no trobem el component que volem afegir a l’excursió,  en lloc de mostrar-li a l’usuari el missatge, es llenci una excepció de tipus GestioExcursionsExcepcio amb codi ''4'' i quan no trobem l’excursió, en lloc de mostrar-li a l’usuari el missatge, es llenci una excepció de tipus GestioExcursionsExcepcio amb codi ''5''.
+Application
+
+
+
+
+main
+Ha de capturar les excepcions de tipus GestioExcursionsExcepcio i mostrar el missatge per consola mitjançant el mètode adient de la classe  GestioExcursionsExcepcio.
+
+menuPrincipal
+Ha de delegar GestioExcursionsExcepcio
+Ha de capturar les excepcions següents i fer el que s'explica:
+opció no numèrica ) → ha de llançar GestioExcursionsExcepcio amb codi de causa "1"
+superació del màxim d'elements de l'array (ArrayIndexOutOfBoundsException) → ha de llançar GestioExcursionsExcepcio amb codi de causa "2"
+
+menuDestins
+Ha de delegar les excepcions:
+GestioExcursionsExcepcio
+opció no numèrica
+superació del màxim d'elements de l'array
+
+menuComponents
+Ha de delegar l'excepció opció no numèrica
+
+2. Col·leccions. (2 punts)
+Classe
+Mètode
+Requeriments detallats a desenvolupar
+Excursio
+---
+Canvieu l'atribut components a un Map implementada per un HashMap. Evidentment, en el Map guardarem els components d’Excursio, igual que feiem en l’atribut components. Les claus d’aquest Map seran els codis dels components.
+Elimineu l'atribut posicioComponents.
+
+getters i setters
+Canvieu / elimineu els getters i setters per ser coherent amb el canvi / eliminació dels atributs anteriors.
+
+addComponent
+Canvieu per gestionar el Map en comptes de l'array.
+
+showComponent
+Canvieu per gestionar el Map en comptes de l'array. Recordeu que per recórrer un HashMap, heu de fer servir iterator.
+Desti
+---
+Canvieu l'atribut components a una List implementada per un ArrayList
+Elimineu l'atribut posicioComponents.
+
+getters i setters
+Canvieu / elimineu els getters i setters per ser coherent amb el canvi / eliminació dels atributs anteriors.
+
+addVisitaLliure, addVisitaPagament, addGuia, addExcursio,  addComponentExcursio i selectComponent
+Canvieu-los per gestionar la List en comptes de l'array.
+Application
+
+Feu els canvis necessaris per adaptar els mètodes de la classe als nous atributs.
+
+3. Tractament XML. (6 punts)
+Classe
+Mètode
+Requeriments detallats a desenvolupar
+Desti
+Nou constructor
+Heu de fer un nou constructor (i conservar el que ja teniu)
+public Desti(String pNom, String pContinent, int pCodi)
+La diferència és el paràmetre pCodi. En el cas de crear un destí a partir del document XML, el codi ja ens ve donat.
+
+addVisitaLliure, addVisitaPagament, addGuia i addExcursio!!!!!
+Heu de modificar els mètodes perquè a més d’afegir un component nou com feien fins ara, també puguin afegir un component passat per paràmetre.
+Application
+atributs
+Nous atributs a afegir:
+    static private String FITXER = "desti";
+    static private GestorPersistencia gp = new GestorPersistencia();
+
+MenuDestins 
+Hi ha noves opcions (carregar i desar destí)
+No heu de fer res.
+
+MenuComponents !!!!!!
+Heu de fer les modificacions que calguin arran de la modificació feta en els mètodes addXXX de la classe Desti.
+GestorXML
+General
+L'objectiu és que aquesta classe pugui desar el destí al fitxer "desti.xml" i després pugui recuperar un desti des d’aquest mateix fitxer.
+El nom del fitxer (sense l'extensió) és la propietat FITXER d'Application. L'extensió (“.xml”) es posarà directament en GestorXML.
+A l'arrel del projecte "DA2EAC9GestioExcursionsEnunciat" que s'acompanya amb aquest enunciat, teniu un exemple de contingut d'aquest fitxer.
+Aquest exemple mostra un destí amb una visita lliure de pagament, una visita de pagament, un guia i una excursió. L’excursió a la vegada conté la visita lliure de pagament, la visita de pagament i el guia.
+
+construeixModel
+L'objectiu és llegir els atributs del destí passat per paràmetre per construir un model sobre el Document doc (atribut de GestorXML).
+Com es veu a l'exemple, el document arrel és "desti" i heu d'afegir-ne els valors de codi, nom i continent com atributs. Aquesta arrel, l'heu d'afegir a doc.
+Un cop fet això, heu de recórrer l’Arraylist de components del destí i per a cada component, afegir un fill a doc. Cada fill tindrà com atributs les propietats de l'objecte (codi, nom, …)
+Si es tracta d'una excursió, a més, heu d'afegir fills addicionals amb les visites lliures de pagament, les visites de pagament i els guies assignats a l’excursió. 
+
+desarModel
+No heu de fer res.
+
+carregarFitxer
+No heu de fer res.
+
+fitxerDesti
+El mètode fitxerDesti llegeix el fitxer de disc i el carrega sobre la propietat doc de GestorXML.
+L'objectiu és llegir el doc per omplir els atributs de Desti (i la resta d'objectes)
+Per fer això, com l'arrel conté els atributs del destí, al fer Element arrel = doc.getDocumentElement(); ja podeu crear l'objecte desti (amb el nou constructor on passeu també el codi)
+Un cop fet això, heu de recórrer el doc i per cada fill, haureu d'afegir un element a l'array components de desti (addXXX(.....))
+Si el fill (del doc) que s'ha llegit és una excursió, recordeu que a més d'afegir-los a components, també haureu d'afegir en l’excursió les seves visites lliures de pagament, les seves visites de pagament i els seus guies.
+
